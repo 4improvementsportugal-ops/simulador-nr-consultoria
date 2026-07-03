@@ -570,7 +570,7 @@
 (function () {
   'use strict';
 
-  var WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/pendhQu9igeJQUitYLuK/webhook-trigger/5eD4U41jrhiL2uy6tBdX';
+  var WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/pendhQu9igeJQUitYLuK/webhook-trigger/f428a3db-794d-4cbf-a6ae-541738bada12';
 
   var PASSOS = {
     1: 'Sobre o imóvel',
@@ -766,15 +766,29 @@
 
     sessionStorage.setItem('nr_avaliacao', JSON.stringify({ answers: state.answers, score: score }));
 
-    if (typeof fbq !== 'undefined') {
-      fbq('track', 'Lead', { content_name: 'Avaliação Estratégica NR', value: score });
+    // Garante que só navegamos depois de disparar pixel + webhook (evita cancelar os pedidos a meio)
+    var navegou = false;
+    function irParaResultado() {
+      if (navegou) return;
+      navegou = true;
+      window.location.href = 'resultado.html';
     }
 
+    // Evento Lead do Pixel Meta. eventCallback navega assim que o evento sai; timeout é a rede de segurança.
+    if (typeof fbq !== 'undefined') {
+      fbq('track', 'Lead',
+        { content_name: 'Avaliação Estratégica NR', value: score, currency: 'EUR' },
+        { eventCallback: irParaResultado }
+      );
+    }
+
+    // Webhook LeadConnector. keepalive:true garante a entrega mesmo durante a navegação de página.
     if (WEBHOOK_URL && WEBHOOK_URL !== 'WEBHOOK_URL') {
       try {
         fetch(WEBHOOK_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
+          keepalive: true,
           body: JSON.stringify({
             nome: state.answers.nome, telefone: state.answers.tel, email: state.answers.email,
             score: score, tipo: state.answers.tipo, tipologia: state.answers.tipologia,
@@ -784,11 +798,12 @@
             credito: state.answers.credito, visitas: state.answers.visitas,
             origem: 'NR — Avaliação Estratégica de Venda', timestamp: new Date().toISOString()
           })
-        });
+        }).catch(function () {});
       } catch (_) {}
     }
 
-    setTimeout(function() { window.location.href = 'resultado.html'; }, 120);
+    // Rede de segurança: navega passados 800ms mesmo que o eventCallback não dispare.
+    setTimeout(irParaResultado, 800);
   }
 
   function startQuiz() {
