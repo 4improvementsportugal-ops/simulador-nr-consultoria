@@ -573,28 +573,20 @@
   var WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/pendhQu9igeJQUitYLuK/webhook-trigger/1LpvSGqLfog7TlW7GCe9';
 
   var PASSOS = {
-    1: 'Sobre o imóvel',
-    2: 'Sobre a venda',
+    1: 'Sobre a venda',
+    2: 'Sobre o imóvel',
     3: 'Objetivos',
-    4: 'Situação atual',
-    5: 'Dados de contacto'
+    4: 'Dados de contacto'
   };
 
   var QUESTIONS = [
-    { id:'tipo',     passo:1, title:'Qual é o tipo de imóvel?',           sub:'Selecione a opção que melhor descreve o seu imóvel.',                                                       type:'cards', cols:2, opts:[{v:'apartamento',l:'Apartamento'},{v:'moradia',l:'Moradia'},{v:'terreno',l:'Terreno'},{v:'outro',l:'Outro'}] },
-    { id:'tipologia',passo:1, title:'Qual a tipologia do imóvel?',         sub:'Número de quartos ou divisões principais.',                                                                 type:'cards', cols:2, opts:[{v:'t0t1',l:'T0 / T1'},{v:'t2',l:'T2'},{v:'t3',l:'T3'},{v:'t4',l:'T4 ou superior'}] },
-    { id:'concelho', passo:1, title:'Em que concelho se localiza?',         sub:'Indique o município onde o imóvel está situado.',                                                           type:'text',  placeholder:'Ex: Lisboa, Porto, Cascais…', label:'Concelho' },
-    { id:'estado',   passo:1, title:'Qual o estado de conservação?',        sub:'Avaliação geral do estado atual do imóvel.',                                                               type:'cards', cols:2, opts:[{v:'excelente',l:'Excelente',d:'Renovado ou em perfeitas condições'},{v:'bom',l:'Bom',d:'Boas condições, sem obras urgentes'},{v:'razoavel',l:'Razoável',d:'Algumas obras de manutenção necessárias'},{v:'obras',l:'Para renovar',d:'Necessita de obras significativas'}] },
-    { id:'motivo',   passo:2, title:'Qual o principal motivo da venda?',    sub:'Esta informação ajuda-nos a compreender as suas necessidades e a definir a melhor estratégia.',           type:'cards', cols:2, opts:[{v:'mudanca',l:'Mudança de residência'},{v:'financeiro',l:'Razões financeiras'},{v:'heranca',l:'Herança / Família'},{v:'investimento',l:'Desinvestimento'},{v:'outro',l:'Outro motivo'}] },
-    { id:'anunciou', passo:2, title:'Já anunciou o imóvel para venda?',     sub:'Já colocou o imóvel à venda nalguma plataforma ou com outra imobiliária?',                               type:'cards', cols:1, opts:[{v:'nao',l:'Não, ainda não anunciei'},{v:'sim',l:'Sim, já está anunciado'}] },
-    { id:'propostas',passo:2, title:'Já recebeu propostas de compra?',      sub:'Considere propostas formais ou informais que já tenha recebido.',                                         type:'cards', cols:1, opts:[{v:'naoanunciou',l:'Ainda não anunciei'},{v:'sim',l:'Sim, já recebi propostas'},{v:'nao',l:'Não recebi propostas'}] },
-    { id:'prazo',    passo:3, title:'Quando pretende concretizar a venda?', sub:'O prazo desejado influencia diretamente a estratégia de preço e de comercialização.',                    type:'cards', cols:2, opts:[{v:'3m',l:'Nos próximos 3 meses',d:'Venda urgente'},{v:'3a6',l:'Entre 3 a 6 meses',d:'Prazo razoável'},{v:'6a12',l:'Entre 6 a 12 meses',d:'Sem pressão imediata'},{v:'12p',l:'Mais de 1 ano',d:'Ainda em ponderação'}] },
-    { id:'valor',    passo:3, title:'Tem uma expectativa de valor de venda?',sub:'Saber o valor esperado ajuda-nos a alinhar a estratégia com as suas expectativas.',                      type:'cards', cols:1, opts:[{v:'definido',l:'Sim, tenho um valor definido'},{v:'aproximado',l:'Tenho uma ideia aproximada'},{v:'naosabe',l:'Não, prefiro ouvir a avaliação dos especialistas'}] },
-    { id:'comprar',  passo:3, title:'Pretende adquirir outro imóvel após a venda?', sub:'Esta informação permite-nos coordenar melhor o processo, se necessário.',                        type:'cards', cols:1, opts:[{v:'sim',l:'Sim, já tenho algo em mente'},{v:'talvez',l:'Talvez, ainda estou a ponderar'},{v:'nao',l:'Não, não pretendo comprar'}] },
-    { id:'credito',  passo:4, title:'Existe crédito habitação associado ao imóvel?', sub:'A existência de financiamento bancário tem implicações no processo de venda.',                  type:'cards', cols:1, opts:[{v:'nao',l:'Não, o imóvel está livre de encargos'},{v:'sim',l:'Sim, existe crédito habitação'}] },
-    { id:'habitado', passo:4, title:'Qual é a situação de ocupação do imóvel?', sub:'A disponibilidade para visitas é um fator relevante na velocidade de venda.',                        type:'cards', cols:1, opts:[{v:'proprio',l:'Sim, resido no imóvel'},{v:'arrendado',l:'Sim, está arrendado'},{v:'devoluto',l:'Não, o imóvel está devoluto'}] },
-    { id:'visitas',  passo:4, title:'Está disponível para visitas de potenciais compradores?', sub:'A facilidade de visita tem impacto direto na rapidez de venda.',                      type:'cards', cols:1, opts:[{v:'imediato',l:'Imediatamente',d:'Disponível a qualquer momento'},{v:'agendamento',l:'Com agendamento prévio',d:'Com 24 a 48 horas de aviso'},{v:'naodefinido',l:'Ainda não definido',d:'Preciso de coordenar'}] },
-    { id:'contacto', passo:5, title:'Por fim, como podemos contactá-lo?',   sub:'Os seus dados são estritamente confidenciais e utilizados apenas para dar seguimento à sua avaliação.',  type:'contact', isLast:true }
+    { id:'vender',  passo:1, title:'Está a pensar vender um imóvel?',        sub:'Ajude-nos a compreender em que ponto do processo se encontra.',                                            type:'cards', cols:1, opts:[{v:'sim',l:'Sim'},{v:'ponderar',l:'Ainda estou a ponderar'},{v:'valor',l:'Só quero saber quanto vale'}] },
+    { id:'tipo',    passo:2, title:'Que tipo de imóvel pretende vender?',    sub:'Selecione a opção que melhor descreve o seu imóvel.',                                                       type:'cards', cols:2, opts:[{v:'apartamento',l:'Apartamento'},{v:'moradia',l:'Moradia'},{v:'terreno',l:'Terreno'},{v:'outro',l:'Outro'}] },
+    { id:'zona',    passo:2, title:'Em que zona fica o imóvel?',             sub:'Indique a localidade ou zona onde o imóvel está situado.',                                                  type:'text',  placeholder:'Ex: Lisboa, Porto, Cascais…', label:'Zona' },
+    { id:'prazo',   passo:3, title:'Quando gostaria de vender?',             sub:'O prazo desejado influencia diretamente a estratégia de preço e de comercialização.',                     type:'cards', cols:2, opts:[{v:'3m',l:'Até 3 meses'},{v:'3a6',l:'3-6 meses'},{v:'6p',l:'Mais de 6 meses'},{v:'indeciso',l:'Ainda não decidi'}] },
+    { id:'motivo',  passo:3, title:'Qual é o principal motivo da venda?',    sub:'Esta informação ajuda-nos a compreender as suas necessidades e a definir a melhor estratégia.',            type:'cards', cols:2, opts:[{v:'comprar',l:'Comprar outra casa'},{v:'mudanca',l:'Mudança de cidade'},{v:'investimento',l:'Investimento'},{v:'heranca',l:'Herança'},{v:'divorcio',l:'Divórcio'},{v:'outro',l:'Outro'}] },
+    { id:'valor',   passo:3, title:'Já sabe quanto vale o seu imóvel?',      sub:'Saber o valor esperado ajuda-nos a alinhar a estratégia com as suas expectativas.',                        type:'cards', cols:1, opts:[{v:'sim',l:'Sim'},{v:'ideia',l:'Tenho uma ideia'},{v:'nao',l:'Não faço ideia'}] },
+    { id:'contacto',passo:4, title:'Onde podemos enviar a estimativa e falar consigo?', sub:'Os seus dados são estritamente confidenciais e utilizados apenas para dar seguimento à sua avaliação.', type:'contact', isLast:true }
   ];
 
   var TOTAL = QUESTIONS.length;
@@ -746,15 +738,15 @@
   }
 
   function calcScore(a) {
-    var s = 50;
-    var e = { excelente:20, bom:15, razoavel:8, obras:2 };
-    s += (e[a.estado] !== undefined ? e[a.estado] : 8);
-    var p = { '3m':20, '3a6':18, '6a12':12, '12p':5 };
+    var s = 40;
+    var vd = { sim:22, ponderar:12, valor:8 };
+    s += (vd[a.vender] !== undefined ? vd[a.vender] : 12);
+    var p = { '3m':22, '3a6':18, '6p':10, indeciso:5 };
     s += (p[a.prazo] !== undefined ? p[a.prazo] : 12);
-    if (a.anunciou === 'nao') s += 5;
-    var v = { imediato:10, agendamento:7, naodefinido:3 };
-    s += (v[a.visitas] !== undefined ? v[a.visitas] : 5);
-    if (a.credito === 'nao') s += 5;
+    var vl = { sim:10, ideia:7, nao:4 };
+    s += (vl[a.valor] !== undefined ? vl[a.valor] : 7);
+    var m = { comprar:8, mudanca:8, investimento:6, heranca:6, divorcio:6, outro:4 };
+    s += (m[a.motivo] !== undefined ? m[a.motivo] : 5);
     return Math.min(100, Math.max(0, s));
   }
 
@@ -791,11 +783,9 @@
           keepalive: true,
           body: JSON.stringify({
             nome: state.answers.nome, telefone: state.answers.tel, email: state.answers.email,
-            score: score, tipo: state.answers.tipo, tipologia: state.answers.tipologia,
-            concelho: state.answers.concelho, estado: state.answers.estado,
-            motivo: state.answers.motivo, anunciou: state.answers.anunciou,
-            propostas: state.answers.propostas, prazo: state.answers.prazo,
-            credito: state.answers.credito, visitas: state.answers.visitas,
+            score: score, vender: state.answers.vender, tipo: state.answers.tipo,
+            zona: state.answers.zona, prazo: state.answers.prazo,
+            motivo: state.answers.motivo, valor: state.answers.valor,
             origem: 'NR — Avaliação Estratégica de Venda', timestamp: new Date().toISOString()
           })
         }).catch(function () {});

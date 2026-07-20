@@ -551,24 +551,18 @@
 
   function makeDiagCards(a, score) {
     var cards = [];
-    if (a.estado === 'excelente' || a.estado === 'bom') {
-      cards.push({
-        ico:   '<path d="M3 9.5L10 3l7 6.5V18a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><path d="M7 19v-8h6v8"/>',
-        title: 'Estado de Conservação Favorável',
-        body:  'O seu imóvel encontra-se em ' + (a.estado === 'excelente' ? 'excelentes condições' : 'boas condições gerais') + ', o que é um fator determinante para atrair compradores qualificados e alcançar o melhor preço de mercado.'
-      });
-    } else {
-      cards.push({
-        ico:   '<circle cx="10" cy="10" r="8"/><path d="M10 6v4l3 3"/>',
-        title: 'Oportunidade de Valorização',
-        body:  'Um investimento estratégico em obras de melhoria pode aumentar significativamente o valor de venda. A nossa equipa pode orientá-lo sobre as intervenções com maior retorno.'
-      });
-    }
+    var tipos = { apartamento:'apartamento', moradia:'moradia', terreno:'terreno', outro:'imóvel' };
+    var tipoLbl = tipos[a.tipo] || 'imóvel';
+    cards.push({
+      ico:   '<path d="M3 9.5L10 3l7 6.5V18a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><path d="M7 19v-8h6v8"/>',
+      title: 'Perfil de Imóvel com Procura',
+      body:  'O seu ' + tipoLbl + ' insere-se numa categoria com procura ativa no mercado atual. Com a estratégia certa, é possível posicioná-lo para atrair compradores qualificados e alcançar o melhor preço.'
+    });
     if (a.prazo === '3m' || a.prazo === '3a6') {
       cards.push({
         ico:   '<circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 3"/>',
         title: 'Prazo Alinhado com o Mercado',
-        body:  'A sua intenção de vender ' + (a.prazo === '3m' ? 'nos próximos 3 meses' : 'entre 3 a 6 meses') + ' é totalmente viável com a estratégia correta. O mercado atual apresenta condições favoráveis para imóveis com o seu perfil.'
+        body:  'A sua intenção de vender ' + (a.prazo === '3m' ? 'até 3 meses' : 'entre 3 a 6 meses') + ' é totalmente viável com a estratégia correta. O mercado atual apresenta condições favoráveis para imóveis com o seu perfil.'
       });
     } else {
       cards.push({
@@ -577,17 +571,17 @@
         body:  'O prazo mais alargado permite planear com maior cuidado a estratégia de venda, preparar o imóvel de forma otimizada e aguardar pelo comprador ideal e pelo melhor preço.'
       });
     }
-    if (a.credito === 'nao') {
+    if (a.valor === 'nao' || a.valor === 'ideia') {
       cards.push({
-        ico:   '<path d="M9 12l2 2 4-4"/><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/>',
-        title: 'Imóvel Livre de Encargos',
-        body:  'A ausência de crédito habitação simplifica significativamente o processo de venda, reduz a complexidade burocrática e confere maior flexibilidade na negociação.'
+        ico:   '<path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/><path d="M8 12h4m0 0l-2-2m2 2l-2 2"/>',
+        title: 'Avaliação Rigorosa de Mercado',
+        body:  'Uma avaliação profissional e atualizada é essencial para definir o preço certo. A nossa equipa prepara uma estimativa fundamentada em dados reais de mercado da sua zona.'
       });
     } else {
       cards.push({
-        ico:   '<path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/><path d="M8 12h4m0 0l-2-2m2 2l-2 2"/>',
-        title: 'Experiência em Vendas com Financiamento',
-        body:  'A nossa equipa tem vasta experiência em coordenar processos de venda com crédito habitação associado, garantindo uma transição tranquila e o cumprimento de todos os requisitos bancários.'
+        ico:   '<path d="M9 12l2 2 4-4"/><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/>',
+        title: 'Expectativa de Valor Definida',
+        body:  'Ter uma expectativa de valor clara facilita o alinhamento da estratégia. Vamos validar essa expectativa com dados reais de mercado e otimizar o posicionamento do seu imóvel.'
       });
     }
     return cards;
